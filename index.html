@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIPP – Ships in Product Packaging | Amazon FBA Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --amazon: #e07b00;
+    --bg: #ffffff;
+    --card: #f9f9f9;
+    --text: #1a1a1a;
+    --muted: #666;
+    --green: #1a7a4a;
+    --green-bg: #f0faf4;
+    --green-border: #b6e8cc;
+    --red: #c0392b;
+    --red-bg: #fff5f5;
+    --red-border: #f5c6c2;
+    --orange-bg: #fff8ee;
+    --orange-border: #ffd999;
+    --border: #e0e0e0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #f4f4f4;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 14.5px;
+    line-height: 1.7;
+  }
+
+  /* HERO */
+  .hero {
+    background: #fff;
+    border-bottom: 3px solid var(--amazon);
+    padding: 40px 40px 36px;
+    text-align: center;
+  }
+  .hero::before { display: none; }
+  .hero-badge {
+    display: inline-block;
+    background: var(--orange-bg);
+    border: 1px solid var(--orange-border);
+    color: var(--amazon);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+  .hero h1 span { color: var(--amazon); }
+  .hero p {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  /* LAYOUT */
+  .container {
+    max-width: 940px;
+    margin: 0 auto;
+    padding: 36px 24px 72px;
+  }
+
+  /* SECTION TITLES */
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--amazon);
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-size: clamp(17px, 2.5vw, 22px);
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--text);
+  }
+
+  /* WHAT IS SIPP */
+  .what-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--amazon);
+    border-radius: 8px;
+    padding: 24px 28px;
+    margin-bottom: 36px;
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: #444;
+  }
+  .what-card strong { color: var(--text); }
+
+  /* BENEFITS GRID */
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 40px;
+  }
+  .benefit-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 18px;
+    text-align: center;
+  }
+  .benefit-card:hover { border-color: var(--amazon); }
+  .benefit-icon { font-size: 26px; margin-bottom: 10px; }
+  .benefit-card h3 { font-size: 13.5px; font-weight: 600; margin-bottom: 6px; }
+  .benefit-card p { font-size: 12.5px; color: var(--muted); }
+
+  /* SAVINGS BOX */
+  .savings-strip {
+    background: var(--orange-bg);
+    border: 1px solid var(--orange-border);
+    border-radius: 8px;
+    padding: 28px;
+    margin-bottom: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+    justify-content: space-around;
+  }
+  .saving-item { text-align: center; }
+  .saving-item .num {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--amazon);
+    display: block;
+  }
+  .saving-item .label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  /* TWO COL */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  @media (max-width: 600px) { .two-col { grid-template-columns: 1fr; } }
+
+  .check-card {
+    background: var(--green-bg);
+    border: 1px solid var(--green-border);
+    border-radius: 8px;
+    padding: 20px;
+  }
+  .cross-card {
+    background: var(--red-bg);
+    border: 1px solid var(--red-border);
+    border-radius: 8px;
+    padding: 20px;
+  }
+  .check-card h3 { color: var(--green); font-size: 14px; font-weight: 600; margin-bottom: 14px; }
+  .cross-card h3 { color: var(--red); font-size: 14px; font-weight: 600; margin-bottom: 14px; }
+  .check-list, .cross-list { list-style: none; }
+  .check-list li, .cross-list li {
+    padding: 6px 0;
+    font-size: 13.5px;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: #333;
+  }
+  .check-list li:last-child, .cross-list li:last-child { border-bottom: none; }
+  .check-list li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+  .cross-list li::before { content: '✗'; color: var(--red); font-weight: 700; flex-shrink: 0; }
+
+  /* STEPS */
+  .steps { margin-bottom: 40px; }
+  .step {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+    align-items: flex-start;
+  }
+  .step-num {
+    background: var(--amazon);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-body {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    flex: 1;
+  }
+  .step-body h3 { font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+  .step-body p { font-size: 13px; color: var(--muted); }
+
+  /* TESTING TABLE */
+  .test-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 40px;
+  }
+  @media (max-width: 600px) { .test-grid { grid-template-columns: 1fr; } }
+  .test-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+  }
+  .test-card h3 {
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .test-card.self h3 { color: var(--green); }
+  .test-card.lab h3 { color: #b07000; }
+  .test-card ul { list-style: none; }
+  .test-card ul li {
+    font-size: 13px;
+    color: #555;
+    padding: 5px 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .test-card ul li:last-child { border-bottom: none; }
+
+  /* FAQ */
+  .faq-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+  .faq-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+  }
+  .faq-item .q {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--amazon);
+    margin-bottom: 6px;
+  }
+  .faq-item .a { font-size: 13px; color: #555; }
+
+  /* PATH */
+  .path-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 40px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .path-box .arrow { color: var(--amazon); margin: 0 6px; }
+  .path-box span { color: var(--text); font-weight: 500; }
+
+  /* BOTTOM NOTE */
+  .bottom-note {
+    background: var(--green-bg);
+    border: 1px solid var(--green-border);
+    border-radius: 8px;
+    padding: 24px 28px;
+    text-align: center;
+  }
+  .bottom-note h3 { font-size: 18px; font-weight: 700; color: var(--green); margin-bottom: 10px; }
+  .bottom-note p { color: #444; font-size: 14px; }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 40px 0;
+  }
+
+  /* Oversized Fee */
+  .fee-alert {
+    background: var(--red-bg);
+    border: 1px solid var(--red-border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 40px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .fee-alert .icon { font-size: 22px; flex-shrink: 0; }
+  .fee-alert h3 { font-size: 14px; font-weight: 600; color: var(--red); margin-bottom: 5px; }
+  .fee-alert p { font-size: 13.5px; color: #555; }
+  .fee-alert strong { color: var(--text); }
+
+  /* TOC */
+  .toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 32px;
+    justify-content: center;
+  }
+  .toc a {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    transition: all 0.15s;
+  }
+  .toc a:hover { border-color: var(--amazon); color: var(--amazon); background: var(--orange-bg); }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Amazon FBA Program</div>
+  <h1>Ships in <span>Product Packaging</span><br>– SIPP Guide</h1>
+  <p>Everything you need to know about enrolling in SIPP, saving on FBA fees, and boosting your brand experience.</p>
+</div>
+
+<div class="container">
+
+  <!-- TOC -->
+  <div class="toc">
+    <a href="#what">What is SIPP?</a>
+    <a href="#benefits">Benefits</a>
+    <a href="#savings">Savings</a>
+    <a href="#packaging">Packaging Rules</a>
+    <a href="#enroll">How to Enroll</a>
+    <a href="#testing">Testing</a>
+    <a href="#faq">FAQ</a>
+  </div>
+
+  <!-- WHAT IS SIPP -->
+  <div id="what">
+    <div class="section-label">Overview</div>
+    <div class="section-title">What is SIPP?</div>
+    <div class="what-card">
+      <strong>SIPP (Ships in Product Packaging)</strong> is an Amazon FBA program that allows sellers to ship products directly to customers <strong>in their own custom-branded packaging</strong> — without any additional Amazon overbox, bags, or padding materials.<br><br>
+      The customer receives your product <strong>exactly as you designed it</strong>. In return, Amazon offers a <strong>discount on FBA fulfillment fees</strong> for every SIPP-certified unit shipped.<br><br>
+      📍 <strong>Available in:</strong> UK, France, Italy, Germany (EU4)
+    </div>
+  </div>
+
+  <!-- BENEFITS -->
+  <div id="benefits">
+    <div class="section-label">Why SIPP?</div>
+    <div class="section-title">Key Benefits</div>
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">💰</div>
+        <h3>Lower FBA Fees</h3>
+        <p>Automatic discount on fulfillment fees for every certified unit shipped.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🏷️</div>
+        <h3>Brand Visibility</h3>
+        <p>Customers receive your product in YOUR packaging — not Amazon's brown box.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🎁</div>
+        <h3>Premium Experience</h3>
+        <p>Easier unboxing, less waste, and a premium feel that builds loyalty.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🌱</div>
+        <h3>Sustainability</h3>
+        <p>Reduces carbon footprint, fewer packaging materials, lower transport cost.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEE ALERT -->
+  <div id="savings">
+    <div class="fee-alert">
+      <div class="icon">⚠️</div>
+      <div>
+        <h3>New Fee from Feb 1, 2025</h3>
+        <p>Amazon has introduced an <strong>extra packaging fee for oversized items</strong>. If your ASIN is SIPP-eligible, enrolling will <strong>completely waive this packaging fee</strong> and also give you a lower FBA fulfillment fee.</p>
+      </div>
+    </div>
+
+    <div class="section-label">Savings Example</div>
+    <div class="section-title">How Much Can You Save?</div>
+    <div class="savings-strip">
+      <div class="saving-item">
+        <span class="num">£0.06</span>
+        <div class="label">Per unit — Small Standard</div>
+      </div>
+      <div class="saving-item">
+        <span class="num">£600</span>
+        <div class="label">Annualized — 10,000 units/year</div>
+      </div>
+      <div class="saving-item">
+        <span class="num">£2.97</span>
+        <div class="label">Packaging fee waived — Oversized</div>
+      </div>
+    </div>
+    <p style="color: var(--muted); font-size: 13px; margin-top: -32px; margin-bottom: 48px;">💡 Check your per-ASIN savings via the <strong style="color: var(--text)">Revenue Calculator</strong> on Seller Central or download the SIPP report for past 90 days.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- PACKAGING RULES -->
+  <div id="packaging">
+    <div class="section-label">Requirements</div>
+    <div class="section-title">Packaging Rules</div>
+    <div class="two-col">
+      <div class="check-card">
+        <h3>✅ Allowed Packaging</h3>
+        <ul class="check-list">
+          <li>Rigid closed box</li>
+          <li>Paper bag</li>
+          <li>Poly bag</li>
+          <li>Enclosed zipper pouch</li>
+          <li>Flexible sealed pouch</li>
+          <li>Packaging that can survive transit on its own</li>
+        </ul>
+      </div>
+      <div class="cross-card">
+        <h3>❌ Not Allowed</h3>
+        <ul class="cross-list">
+          <li>Shrink wrap only</li>
+          <li>Packaging with handles or hangers</li>
+          <li>Boxes with cutouts or windows</li>
+          <li>Tie bags or open-top bags</li>
+          <li>Any packaging prone to transit damage</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="check-card">
+        <h3>✅ Eligible Products</h3>
+        <ul class="check-list">
+          <li>Active FBA inventory</li>
+          <li>Larger than minimum dimensions</li>
+          <li>Non-hazardous items</li>
+          <li>Non-food (some food eligible with lab test)</li>
+          <li>Products that can survive shipping in own packaging</li>
+        </ul>
+      </div>
+      <div class="cross-card">
+        <h3>❌ Not Eligible</h3>
+        <ul class="cross-list">
+          <li>Hazmat / dangerous goods</li>
+          <li>Cylindrical or spherical items</li>
+          <li>Granular items smaller than 2.5 cm</li>
+          <li>Liquid pouches</li>
+          <li>Extra-large / undersized items</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ENROLLMENT -->
+  <div id="enroll">
+    <div class="section-label">Process</div>
+    <div class="section-title">How to Enroll in SIPP</div>
+
+    <div class="path-box">
+      <span>Seller Central</span>
+      <span class="arrow">→</span>
+      <span>Growth</span>
+      <span class="arrow">→</span>
+      <span>Explore Programs</span>
+      <span class="arrow">→</span>
+      <span>Sustainability</span>
+      <span class="arrow">→</span>
+      <span style="color: var(--amazon);">Ships in Product Packaging → Learn More</span>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3>Review & Design</h3>
+          <p>Identify products & packaging that qualify. Use Amazon's packaging guide to check sample examples. Group similar ASINs (same product line, different size/color variations).</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3>Group Your ASINs</h3>
+          <p>Group by: size, weight, material, packaging type, product-to-packaging ratio. Only the <strong>heaviest and largest ASIN</strong> in the group needs to be tested.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3>Test & Evaluate</h3>
+          <p>Number your packaging and photograph all 6 sides. Conduct a drop test from the required height. Take before & after photos. Fragile/liquid/food items require an ISTA lab test.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h3>Submit Seller Support Case</h3>
+          <p>Upload images and test results. Select packaging type (rigid/flexible). Add your next FBA shipment arrival date — discounts activate from that date. Approval takes <strong>5–7 business days</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- TESTING -->
+  <div id="testing">
+    <div class="section-label">Testing Types</div>
+    <div class="section-title">Self-Test vs. Lab Test</div>
+    <div class="test-grid">
+      <div class="test-card self">
+        <h3>🏠 Self-Test Sufficient</h3>
+        <ul>
+          <li>Apparel & shoes</li>
+          <li>Books</li>
+          <li>Home & kitchen (non-fragile)</li>
+          <li>Garden items</li>
+          <li>Wooden items (e.g., wooden cutlery)</li>
+        </ul>
+      </div>
+      <div class="test-card lab">
+        <h3>🔬 ISTA Lab Test Required</h3>
+        <ul>
+          <li>Glass items</li>
+          <li>Fragile products</li>
+          <li>Liquid items</li>
+          <li>Sharp items</li>
+          <li>Food / grocery items</li>
+        </ul>
+      </div>
+    </div>
+    <p style="color: var(--muted); font-size: 13px; margin-top: -8px; margin-bottom: 48px;">ℹ️ <strong style="color: var(--text)">ISTA</strong> = International Safe Transit Association — provides globally recognized packaging test protocols.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- FAQ -->
+  <div id="faq">
+    <div class="section-label">Q&A</div>
+    <div class="section-title">Frequently Asked Questions</div>
+    <div class="faq-grid">
+      <div class="faq-item">
+        <div class="q">Is there a fee to enroll in SIPP?</div>
+        <div class="a">No. Enrollment is completely free.</div>
+      </div>
+      <div class="faq-item">
+        <div class="q">If I don't enroll, will my FBA fees increase?</div>
+        <div class="a">No. Your existing FBA fees stay the same. You only miss out on the discount (and packaging fee waiver for oversized items).</div>
+      </div>
+      <div class="faq-item">
+        <div class="q">Is enrollment mandatory for all ASINs?</div>
+        <div class="a">No. It's optional. You can choose which ASINs to enroll — focus on high-volume ones for maximum savings.</div>
+      </div>
+      <div class="faq-item">
+        <div class="q">Do I need separate images for each ASIN?</div>
+        <div class="a">No. If ASINs are in the same group, one set of images (from the heaviest/largest ASIN) covers the whole group.</div>
+      </div>
+      <div class="faq-item">
+        <div class="q">Is there a deadline or validity period?</div>
+        <div class="a">No deadline to enroll. No expiry on certification. You can also unenroll or re-enroll anytime from Seller Central.</div>
+      </div>
+      <div class="faq-item">
+        <div class="q">What does "Certified" status mean?</div>
+        <div class="a">The ASIN is enrolled and actively receiving SIPP fee benefits. No action needed.</div>
+      </div>
+      <div class="faq-item">
+        <div class="q">What does "Descertified" status mean?</div>
+        <div class="a">Previously certified but no longer active. You can re-enroll from the eligible products tab.</div>
+      </div>
+      <div class="faq-item">
+        <div class="q">Will SIPP help with Buy Box or listing ranking?</div>
+        <div class="a">No direct link, but savings reinvested in ads can indirectly improve visibility and competitiveness.</div>
+      </div>
+      <div class="faq-item">
+        <div class="q">What happens when a SIPP item is returned?</div>
+        <div class="a">Amazon removes the shipping label. If product and packaging are intact, it's resold as new. Same return policy as standard FBA — no changes for SIPP.</div>
+      </div>
+      <div class="faq-item">
+        <div class="q">Is shrink wrap eligible?</div>
+        <div class="a">No. If a product is only shrink-wrapped, it is not eligible. If there is a box underneath with shrink wrap over it, contact Amazon to review on a case-by-case basis.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NOTE -->
+  <div class="bottom-note">
+    <h3>💡 Bottom Line</h3>
+    <p>If your product packaging is sturdy enough to survive shipping — enrolling in SIPP is<br><strong style="color: var(--text)">free, optional, and saves you money per unit.</strong><br><br>Start with your highest-volume, oversized ASINs for maximum impact.</p>
+  </div>
+
+</div>
+</body>
+</html>
